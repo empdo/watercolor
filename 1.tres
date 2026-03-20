@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://dqk6j3retaog8"]
+
+[ext_resource type="Shader" uid="uid://kfkck7xga7q4" path="res://node_3d2.gdshader" id="1_t0hpo"]
+[ext_resource type="Shader" uid="uid://de2jnh2lp4n23" path="res://node_3d.gdshader" id="2_6y7fw"]
+[ext_resource type="Texture2D" uid="uid://k08pio4nu4et" path="res://katt_test.png" id="3_t0hpo"]
+[ext_resource type="Texture2D" uid="uid://dq5qsm3rcecnk" path="res://damien-ramirez-cg-2.jpg" id="4_igy2m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6y7fw"]
+render_priority = 0
+shader = ExtResource("1_t0hpo")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_thickness = 0.03
+
+[resource]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_6y7fw")
+shader = ExtResource("2_6y7fw")
+shader_parameter/dark_texture = ExtResource("3_t0hpo")
+shader_parameter/noise_texture = ExtResource("4_igy2m")
+shader_parameter/threshold = 0.119
+shader_parameter/softness = 0.01
+shader_parameter/line_darkness = 0.0

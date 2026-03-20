@@ -1,0 +1,124 @@
+[gd_scene load_steps=19 format=3 uid="uid://bjedihmas8ksf"]
+
+[ext_resource type="Texture2D" uid="uid://8u8mtysgo526" path="res://outline.png" id="3_6iypd"]
+[ext_resource type="Shader" uid="uid://bh7g7sgvixfcs" path="res://node_3d3.gdshader" id="4_jka67"]
+[ext_resource type="Texture2D" uid="uid://73bn4qm3qh1k" path="res://Texturelabs_Paper_304L.jpg" id="5_jka67"]
+[ext_resource type="PackedScene" uid="uid://b7tthedhaqt7q" path="res://road.glb" id="6_i5arm"]
+[ext_resource type="Shader" uid="uid://dqp6gj57p432k" path="res://sobel.gdshader" id="6_jsk3o"]
+[ext_resource type="Shader" uid="uid://de2jnh2lp4n23" path="res://node_3d.gdshader" id="7_4arys"]
+[ext_resource type="Shader" uid="uid://kfkck7xga7q4" path="res://node_3d2.gdshader" id="7_6iypd"]
+[ext_resource type="Texture2D" uid="uid://cngadfrljvufk" path="res://road_texture.png" id="8_6iypd"]
+[ext_resource type="PackedScene" uid="uid://dwxn5mrbspvmh" path="res://katt.tscn" id="9_4arys"]
+[ext_resource type="Texture2D" uid="uid://dq5qsm3rcecnk" path="res://damien-ramirez-cg-2.jpg" id="10_cdqbm"]
+
+[sub_resource type="Environment" id="Environment_jka67"]
+background_mode = 3
+background_canvas_max_layer = -1
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Compositor" id="Compositor_wc5p8"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_tereu"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4arys"]
+render_priority = 1
+shader = ExtResource("6_jsk3o")
+shader_parameter/thickness = 1.0
+shader_parameter/softness = 1.0
+shader_parameter/sensitivity = 4.22
+shader_parameter/alpha = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wc5p8"]
+shader = ExtResource("4_jka67")
+shader_parameter/paper_tex = ExtResource("5_jka67")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tereu"]
+render_priority = 0
+shader = ExtResource("7_6iypd")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_thickness = 0.045
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cdqbm"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_tereu")
+shader = ExtResource("7_4arys")
+shader_parameter/dark_texture = ExtResource("8_6iypd")
+shader_parameter/noise_texture = ExtResource("10_cdqbm")
+shader_parameter/threshold = 0.466
+shader_parameter/softness = 0.01
+shader_parameter/line_darkness = 0.0
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_4arys"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_jka67")
+
+[node name="katt" parent="." instance=ExtResource("9_4arys")]
+transform = Transform3D(0.753839, 0, 0.65706, 0, 1, 0, -0.65706, 0, 0.753839, 0.491955, 3.22899, -0.563759)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.874375, 0.0568302, -0.481912, 0.0810713, 0.962052, 0.260546, 0.478431, -0.266884, 0.836586, -4.89057, 4.42268, 3.1178)
+compositor = SubResource("Compositor_wc5p8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.302893, 0, -0.973435)
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_tereu")
+surface_material_override/0 = SubResource("ShaderMaterial_4arys")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2"]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+custom_minimum_size = Vector2(1920, 1080)
+offset_left = -13.0
+offset_top = -3.0
+offset_right = 1987.0
+offset_bottom = 1197.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_6iypd")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_wc5p8")
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="road" parent="." instance=ExtResource("6_i5arm")]
+transform = Transform3D(0.408839, 0, 0.287838, 0, 0.5, 0, -0.287838, 0, 0.408839, -0.728949, -1.36451, -1.33372)
+
+[node name="Cube" parent="road" index="0"]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 0.474959, 0, 2.98023e-08, 0, 1, 0, -0.286206, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_cdqbm")
+
+[node name="Plane" parent="road" index="1"]
+transform = Transform3D(207.918, 0, 0, 0, 60.4303, 0, 0, 0, 224.942, -2.63871, -3.17802, 81.6645)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="road"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="road/StaticBody3D"]
+transform = Transform3D(10, 0, -4.76837e-07, 0, 10, 0, 4.76837e-07, 0, 10, 0, 2.76373, 0)
+shape = SubResource("WorldBoundaryShape3D_4arys")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.214893, 0.967832, 0.130851, -0.127472, -0.10504, 0.986265, 0.968283, -0.228621, 0.100799, 10.6307, 5.89075, 6.77915)
+light_color = Color(1, 0.950613, 0.808181, 1)
+light_energy = 1.103
+directional_shadow_split_1 = 0.193
+
+[editable path="road"]

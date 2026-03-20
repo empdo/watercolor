@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://b82ne2h2w5i41"]
+
+[ext_resource type="Shader" uid="uid://bh7g7sgvixfcs" path="res://node_3d3.gdshader" id="1_0tx8f"]
+[ext_resource type="Texture2D" uid="uid://dq5qsm3rcecnk" path="res://damien-ramirez-cg-2.jpg" id="3_w4mwv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0tx8f")
+shader_parameter/outline_color = Color(0.05, 0.05, 0.05, 1)
+shader_parameter/thickness = 0.02
+shader_parameter/noise_texture = ExtResource("3_w4mwv")
+shader_parameter/threshold = 0.235
+shader_parameter/softness = 0.071
